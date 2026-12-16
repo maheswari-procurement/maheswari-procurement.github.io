@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Experience from './components/Experience'
+import Categories from './components/Categories'
 import FlagshipWorks from './components/FlagshipWorks'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
@@ -28,6 +29,7 @@ export default function App() {
       <Nav theme={theme} onToggleTheme={toggle} onOpenResume={openResume} />
       <main id="main">
         <Hero onOpenResume={openResume} />
+        <Categories />
         <FlagshipWorks />
         <Impact />
         <Leadership />

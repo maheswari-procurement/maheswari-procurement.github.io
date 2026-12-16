@@ -66,6 +66,11 @@ export interface SkillGroup {
   skills: string[]
 }
 
+export interface Category {
+  name: string
+  scope: string
+}
+
 export interface Profile {
   name: string
   headline: string
@@ -79,6 +84,7 @@ export interface Profile {
   // Static PDF in public/, regenerate with npm run resume:pdf
   resumePdf: string
   metrics: Metric[]
+  categories: Category[]
   flagshipWorks: FlagshipWork[]
   caseStudies: CaseStudy[]
   highlights: Highlight[]
@@ -101,12 +107,12 @@ export const impactLegend: Record<ImpactKind, string> = {
 
 export const profile: Profile = {
   name: 'Maheswari Letchumanan',
-  headline: 'Strategic Sourcing & Category Management | Indirect & CAPEX Procurement',
+  headline: 'Strategic Sourcing & Category Management | Indirect & CAPEX Procurement | Contract Governance',
   location: 'Sepang, Malaysia',
   shortSummary:
-    '11+ years in strategic sourcing and category management, leading indirect procurement, high-value CAPEX/OPEX sourcing and cross-regional teams, delivering multi-million USD value through category strategy, TCO analysis, competitive tenders and performance-based contracts.',
+    '11+ years in strategic sourcing and category management, leading indirect procurement, high-value CAPEX/OPEX sourcing, contract governance and cross-regional teams, delivering multi-million USD value through category strategies, TCO analysis, competitive tenders, contract lifecycle management and performance-based supplier agreements.',
   summary:
-    'Strategic Sourcing and Category Management professional with 11+ years in indirect and direct procurement across aviation and solar manufacturing, managing high-value CAPEX/OPEX categories and cross-regional teams in APAC. Delivers multi-million USD savings through category strategy, Total Cost of Ownership (TCO) analysis, end-to-end tenders (RFP/RFQ), cost and pricing models, and performance-based contracts. Strong in stakeholder management, supplier relationship management, contract management and procurement risk. Builds AI and digital tools, including an in-house contract review agent now used across the team.',
+    'Strategic Sourcing and Category Management professional with 11+ years in indirect and direct procurement across aviation and solar manufacturing, managing high-value CAPEX/OPEX categories and cross-regional teams in APAC. Delivers multi-million USD savings through category strategy, Total Cost of Ownership (TCO) analysis, end-to-end tenders (RFP/RFQ), cost and pricing models, and performance-based supplier agreements. Strong in contract governance, contract lifecycle management, stakeholder management, supplier relationship management and procurement risk. Builds AI and digital tools, including an in-house contract review agent now used across the team.',
   linkedin: {
     label: 'linkedin.com/in/maheswari-procurement',
     url: 'https://www.linkedin.com/in/maheswari-procurement',
@@ -117,9 +123,18 @@ export const profile: Profile = {
 
   metrics: [
     { value: '11+', label: 'Years in procurement', detail: 'Aviation and solar manufacturing' },
-    { value: 'USD 8.5M+', label: 'Procurement value delivered', detail: 'Sourcing, negotiation and process improvement' },
-    { value: '~USD 400M', label: 'Annual category spend managed', detail: 'USD 150M in contracts owned end to end' },
+    { value: 'USD 8.5M+', label: 'Procurement value delivered', detail: 'Sourcing, negotiation, TCO optimisation, process improvement and governance compliance' },
+    { value: '~USD 756M', label: 'Annual category spend managed', detail: 'USD 150M contract portfolio managed end to end' },
     { value: '5', label: 'Countries in cross-regional sourcing', detail: 'PH, ID, TH, IN and VN' },
+  ],
+
+  categories: [
+    { name: 'Facility Management', scope: 'CAPEX, OPEX, maintenance, renovation, rental and facility services' },
+    { name: 'ICT', scope: 'IT hardware, software and technology solutions' },
+    { name: 'Professional Services', scope: 'Consultancy and business support services' },
+    { name: 'Commercial & Marketing', scope: 'Advertising, branding and marketing services' },
+    { name: 'Logistics Services', scope: 'Freight, transportation and logistics solutions' },
+    { name: 'General Items', scope: 'Apparel, merchandise and duty-free products' },
   ],
 
   flagshipWorks: [
@@ -143,7 +158,7 @@ export const profile: Profile = {
       org: 'AirAsia',
       period: '2025',
       tags: ['Web app', 'Workflow'],
-      subtitle: 'A procurement web app she built herself, so the team can raise requests, compare bids and track projects in one place.',
+      subtitle: 'One app for sourcing requests, policy exceptions, bid comparisons, award recommendations and contract tracking.',
       description:
         'Live in a sandbox for team testing, covering the sourcing workflow from request to file management.',
       outcomes: ['Built solo', 'Sandbox live', '5 core workflows'],
@@ -153,18 +168,18 @@ export const profile: Profile = {
       ],
     },
     {
-      title: 'Team and stakeholder dashboard',
+      title: 'Procurement Spend Dashboard',
       org: 'AirAsia',
       period: '2025',
-      tags: ['Google Workspace', 'Reporting'],
-      subtitle: 'A live view of cross-regional team work and stakeholder requests.',
+      tags: ['Data Studio', 'Reporting'],
+      subtitle: 'Real-time spend visibility, cost optimisation insights and improved procurement risk management.',
       description:
-        'Built on Google Workspace to monitor updates from the cross-regional team and internal stakeholders, and to summarise work and tasks for the Head of Department.',
-      outcomes: ['Cross-regional visibility', 'HOD reporting'],
+        'Built in Data Studio to show procurement spend in real time, surface cost optimisation opportunities and flag procurement risk.',
+      outcomes: ['Real-time spend', 'Cost insights', 'Risk visibility'],
       contributions: [
-        'Tracks cross-regional team updates in one dashboard.',
-        'Tracks internal stakeholder updates alongside team work.',
-        'Gives a ready summary of work and tasks for the Head of Department.',
+        'Gives real-time visibility of procurement spend in one dashboard.',
+        'Surfaces cost optimisation opportunities from spend data.',
+        'Supports procurement risk management with up-to-date spend views.',
       ],
     },
     {
@@ -183,55 +198,95 @@ export const profile: Profile = {
       ],
     },
     {
-      title: 'HQ on-site catering RFP',
+      title: 'Cloudflare security renewal',
+      org: 'AirAsia',
+      period: '2025 – 2026',
+      tags: ['ICT', 'Contract terms'],
+      subtitle: 'USD 12K a year saved on web application and network security, with exit flexibility built in.',
+      description:
+        'Renewal of the Cloudflare services that keep the website and apps available, fast and protected against cyber threats and traffic spikes.',
+      outcomes: ['USD 12K saved a year', '1+1-year term', 'Termination for convenience'],
+      contributions: [
+        'Analysed traffic consumption across the full contract history to find optimisation opportunities.',
+        'Worked with business users to right-size traffic, cutting unneeded spend while keeping capacity and limiting overage risk.',
+        'Negotiated further commercial discounts worth USD 12K a year (~16% of USD 73.5K annual spend).',
+        'Secured a 1+1-year term that locks rates for up to two years, with the second year optional and no renewal commitment.',
+        'Added a Termination for Convenience clause with no extra commercial or legal exposure.',
+      ],
+    },
+    {
+      title: 'Music copyright licence renewal',
+      org: 'AirAsia',
+      period: '2025 – 2026',
+      tags: ['Licensing', 'Compliance'],
+      subtitle: '50% discounted licence rate locked in for a 3-year term worth ~USD 106K.',
+      description:
+        'Public performance licence for sound recordings played during passenger boarding and disembarkation, keeping the airline copyright compliant.',
+      outcomes: ['50% rate discount', 'Overpayment refunds', 'Unlimited indemnity'],
+      contributions: [
+        'Reviewed historical licensing fees and negotiated against the standard pricing structure.',
+        'Secured a 50% discounted rate for the full 3-year term (~USD 106K, based on projected passenger volume).',
+        'Obtained guaranteed refunds for year-end overpayments.',
+        'Secured unlimited indemnity against copyright infringement claims.',
+      ],
+    },
+    {
+      title: 'On-site catering: HQ and other entities',
       org: 'AirAsia',
       period: '2026',
       tags: ['Facilities / F&B', 'RFP'],
-      subtitle: 'New 24/7 caterer for RedQ and KLIA2 airside, with compliance and sustainability built in.',
+      subtitle: 'New 24/7 caterer for RedQ and KLIA2 airside, with FOC rental keeping staff F&B prices affordable.',
       description:
-        'Ran the full RFP across 11 market vendors and appointed a new round-the-clock caterer on schedule.',
-      outcomes: ['11 vendors evaluated', 'JAKIM Halal', '20% less single-use plastic'],
+        'Ran the full RFP across 11 market vendors and appointed a new round-the-clock caterer on schedule, keeping operations running with compliance and sustainability built in.',
+      outcomes: ['11 vendors evaluated', 'FOC rental', 'Stronger SLAs', '20% less single-use plastic'],
       contributions: [
-        'Evaluated 11 vendors and appointed a new 24/7 caterer on schedule.',
+        'Evaluated 11 vendors and appointed a new 24/7 caterer for RedQ and KLIA2 airside, ensuring operational continuity.',
+        'Secured FOC rental arrangements so employee food and beverage prices stay affordable.',
+        'Strengthened SLAs to improve service quality, responsiveness and vendor accountability.',
         'Embedded JAKIM Halal compliance and daily food-waste tracking into the agreement.',
         'Set a 20% single-use plastic reduction target.',
       ],
     },
     {
-      title: 'KL Sentral sales office tenancy',
+      title: 'KL Sentral sales office tenancy renewal',
       org: 'AirAsia',
       period: '2025',
       tags: ['Real estate', 'Negotiation'],
-      subtitle: '~USD 29.5K hard savings (16.6%) on a two-year renewal.',
-      description: 'Renegotiated the sales office tenancy at KL Sentral for the next two years.',
-      outcomes: ['~USD 29.5K saved', '16.6% reduction'],
-      contributions: ['Delivered ~USD 29.5K hard savings (16.6% over 2 years) on the tenancy renewal.'],
-    },
-    {
-      title: 'Cleaning services cost control',
-      org: 'AirAsia',
-      period: '2025 – 2026',
-      tags: ['Facilities', 'Manpower'],
-      subtitle: 'Absorbed a minimum-wage increase and cut HQ cleaning cost through manpower optimisation.',
-      description:
-        'Restructured manpower deployment so a statutory wage increase did not flow through to cost, then optimised HQ cleaning.',
-      outcomes: ['~USD 20.9K avoided (37%)', '~USD 22.6K saved a year'],
+      subtitle: 'Annual rent increment cut from 9% to 5% on a 2+1-year lease.',
+      description: 'Renegotiated the KL Sentral sales office lease, trading a longer commitment for a lower annual increment.',
+      outcomes: ['Increment 9% → 5%', '2+1-year lease', 'Budget certainty'],
       contributions: [
-        'Avoided ~USD 20.9K (37%) of minimum-wage cost increases on cleaning services.',
-        'Saved ~USD 22.6K a year on HQ cleaning by optimising manpower deployment.',
+        'Negotiated a 2+1-year lease, cutting the annual rental increment from 9% to 5% through a long-term commitment.',
+        'Contained recurring rent increases, giving greater cost stability and budget predictability.',
       ],
     },
     {
-      title: 'Supplier governance and 3PL KPIs',
+      title: 'Cleaning services cost optimisation',
       org: 'AirAsia',
       period: '2025 – 2026',
-      tags: ['Governance', 'Logistics'],
-      subtitle: 'QBRs, supplier reviews and measurable KPIs for the third-party logistics contract.',
+      tags: ['Facilities', 'Manpower'],
+      subtitle: '~USD 126K a year in hard savings by right-sizing cleaning manpower across HQ, hubs, stations and airside.',
       description:
-        'Ran facilities management QBRs, completed formal supplier reviews and co-managed the 3PL warehouse renewal.',
-      outcomes: ['95% on-time delivery KPI', '99.5% inventory accuracy KPI', '100% POs in 2 days'],
+        'Matched cleaning headcount to business requirements across every location type, and absorbed a minimum-wage increase without it flowing through to cost.',
+      outcomes: ['~USD 126K saved a year', '~USD 20.9K avoided (37%)', 'HQ, hubs, stations, airside'],
       contributions: [
-        'Facilities management QBR: 73% baseline score, 80%+ target, joint ESG roadmap.',
+        'Optimised cleaning manpower across HQ, hubs, stations and airside locations to improve operational efficiency.',
+        'Achieved ~USD 126K in annual hard savings through workforce optimisation and headcount management based on business requirements.',
+        'Avoided ~USD 20.9K (37%) of minimum-wage cost increases on cleaning services.',
+      ],
+    },
+    {
+      title: 'Supplier governance and performance management',
+      org: 'AirAsia',
+      period: '2025 – 2026',
+      tags: ['Governance', 'Supplier risk'],
+      subtitle: 'QBRs, performance reviews and pre-onboarding risk checks for critical service providers.',
+      description:
+        'Ran QBRs and performance assessments for critical service providers, vetted new suppliers for financial stability and business risk, and set measurable KPIs for the 3PL warehouse renewal.',
+      outcomes: ['7 supplier reviews', 'Pre-onboarding risk checks', '95% on-time delivery KPI', '100% POs in 2 days'],
+      contributions: [
+        'Conducted QBRs and performance assessments for critical service providers; facilities management QBR at 73% baseline, 80%+ target, with a joint ESG roadmap.',
+        'Evaluated supplier financial stability and business risk before onboarding to ensure reliability and business continuity.',
         'Completed 7 formal supplier performance reviews; 100% of POs approved within 2 days.',
         '3PL renewal KPIs: 95% on-time delivery, 100% document accuracy, 99.5% inventory accuracy.',
       ],
@@ -312,7 +367,7 @@ export const profile: Profile = {
     { value: '5', label: 'Cross-regional team', text: 'Built and led a five-member cross-functional procurement team at AirAsia.' },
     { value: '3', label: 'Specialists managed', text: 'Led indirect services procurement at Maxeon, USD 3.1M a year.' },
     { value: 'Team-wide', label: 'AI adoption', text: 'Built Mario AI, the contract review agent the whole team now uses.' },
-    { value: 'HOD', label: 'Reporting dashboard', text: 'Tracks team and stakeholder updates and summarises work for the Head of Department.' },
+    { value: 'Solo', label: 'Procurement Web Center', text: 'Built the team web app for sourcing requests, policy exceptions and bid comparisons.' },
   ],
 
   process: [
@@ -331,25 +386,27 @@ export const profile: Profile = {
       start: 'Apr 2025',
       end: 'Present',
       summary:
-        'Strategic sourcing and commercial management across indirect categories, with ~USD 400M annual category spend.',
+        'Category management and cross-regional strategic sourcing across six indirect categories, with ~USD 756M annual category spend.',
       bullets: [
-        'Lead strategic sourcing and commercial management for indirect categories (construction & renovation, facilities, aviation GSE, fleet, OEM maintenance, security, professional services, infrastructure). Manage ~USD 400M annual category spend and own end-to-end procurement for contracts valued at USD 150M.',
+        'Lead end-to-end category management and cross-regional sourcing across six indirect categories: Facility Management (CAPEX/OPEX, maintenance, renovation, rental), ICT (IT hardware, software, technology solutions), Professional Services, Commercial & Marketing, Logistics Services and General Items (apparel, merchandise, duty-free), plus aviation GSE, fleet and security. Manage ~USD 756M annual category spend and a USD 150M contracts portfolio end to end.',
         'Manage the Facility Services category: USD 5.09M spend in 2024 and USD 3.98M YTD Nov 2025, 19 active contracts, suppliers consolidated from 75 to 64, and 53% of contracts on Blanket Purchase Agreements.',
         'Delivered ~USD 68K hard savings (25.81%) on waste management services and onboarded a replacement waste vendor with zero service disruption.',
-        'Renewed the KL Sentral sales office tenancy with ~USD 29.5K hard savings (16.6% over 2 years).',
-        'Avoided ~USD 20.9K (37%) of minimum-wage cost increases on cleaning services and saved ~USD 22.6K a year on HQ cleaning through manpower optimisation.',
-        'Led the HQ catering RFP across 11 vendors, appointing a new 24/7 caterer on schedule with JAKIM Halal compliance, daily food-waste tracking and a 20% single-use plastic reduction target.',
+        'Renewed the KL Sentral sales office on a 2+1-year lease, cutting the annual rental increment from 9% to 5% for greater cost stability and budget predictability.',
+        'Renewed Cloudflare web application and network security, saving USD 12K a year by right-sizing traffic with business users, on a 1+1-year term with Termination for Convenience.',
+        'Renewed the music copyright licence for boarding and disembarkation at a 50% discounted rate for 3 years (~USD 106K), with guaranteed overpayment refunds and unlimited infringement indemnity.',
+        'Saved ~USD 126K a year on cleaning by optimising manpower across HQ, hubs, stations and airside, and avoided ~USD 20.9K (37%) of minimum-wage cost increases.',
+        'Led the on-site catering RFP for HQ and other entities across 11 vendors, appointing a new 24/7 caterer for RedQ and KLIA2 airside with FOC rental to keep staff F&B prices affordable, stronger SLAs, JAKIM Halal compliance, daily food-waste tracking and a 20% single-use plastic reduction target.',
         'Design and lead competitive tenders (RFP/RFQ) with transparent evaluation criteria and commercial architecture; delivered 12% cost savings through strategic sourcing and negotiation.',
         'Saved ~USD 23.8K on customer claims baggage sourcing, ~USD 6.4K a year on aircraft air fresheners, ~USD 9.3K (28%) avoided on event management rate cards and ~USD 1.6K avoided on hand paper towels.',
         'Delivered 30–40% cost avoidance on critical aviation ground support equipment and specialised fleet through full lifecycle TCO analysis and maintenance optimisation.',
         'Negotiated a three-year OEM maintenance agreement (USD 123K) securing USD 15K (12%) in savings, with enhanced service levels and priority response times.',
-        'Ran facilities management QBRs (73% baseline, 80%+ target, joint ESG roadmap), completed 7 formal supplier reviews and kept 100% of POs approved within 2 days.',
+        'Ran QBRs and performance assessments for critical service providers (facilities management QBR: 73% baseline, 80%+ target, joint ESG roadmap), completed 7 formal supplier reviews, vetted new suppliers for financial stability and business risk before onboarding, and kept 100% of POs approved within 2 days.',
         'Co-managed the 3PL warehouse contract renewal with KPIs of 95% on-time delivery, 100% document accuracy and 99.5% inventory accuracy.',
         'Extended payment terms with facilities, waste and inflight consumables suppliers, secured free delivery to additional Vietnam stations, and completed a trial of an alternative fix for recurring aircraft toilet clogging.',
       ],
       leadership: [
         'Built and led a five-member cross-functional, cross-regional procurement team delivering multi-million USD value.',
-        'Built Mario AI, a contract review agent now used by the whole team; the Procurement Web Center app for sourcing tickets, policy exceptions and bid comparisons; and a Google Workspace dashboard for team, stakeholder and HOD reporting.',
+        'Built Mario AI, a contract review agent now used by the whole team; the Procurement Web Center app for sourcing tickets, policy exceptions and bid comparisons; and a Data Studio procurement spend dashboard.',
         'Led the strategic sourcing and commercial redesign of a USD 2.5M cross-regional cleaning portfolio: 10–12% overall cost and 20% manpower cost reduction.',
         'Led cross-regional sourcing across the Philippines, Indonesia, Thailand, India and Vietnam for projects over USD 300K: 18% savings (USD 118,591) and management fees cut from 8% to 5%.',
       ],
@@ -437,7 +494,7 @@ export const profile: Profile = {
         'Indirect & Direct Procurement',
         'Competitive Tenders (RFP/RFQ)',
         'Contract Negotiation',
-        'Global & Cross-Regional Sourcing',
+        'Cross-Regional Sourcing (APAC)',
         'CAPEX/OPEX Management',
         'IT Hardware & Software',
         'Outsourced Services',
@@ -473,7 +530,7 @@ export const profile: Profile = {
       skills: [
         'AI Agent Building (Contract Review)',
         'Process Automation',
-        'Google Workspace Dashboards',
+        'Spend Dashboards (Data Studio)',
         'Procurement Workflow Apps',
       ],
     },

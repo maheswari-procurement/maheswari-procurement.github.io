@@ -129,6 +129,13 @@ body {
   color: var(--sheet-accent);
 }
 
+/* Justified body text; header and short metric labels stay as is, phones stay ragged */
+@media (min-width: 640px), print {
+  .sheet :is(p, li):not(header *, .sheet-metrics *) {
+    text-align: justify;
+  }
+}
+
 @page {
   size: A4;
   margin: 10mm 11mm;

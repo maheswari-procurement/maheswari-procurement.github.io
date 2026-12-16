@@ -112,7 +112,7 @@ function Sheet({ email, appendix }: { email: string; appendix: boolean }) {
 
       {/* Headline metrics above experience */}
       <ul
-        className="avoid-break mt-3 grid grid-cols-2 gap-2 rounded-md border p-2 sm:grid-cols-4"
+        className="sheet-metrics avoid-break mt-3 grid grid-cols-2 gap-2 rounded-md border p-2 sm:grid-cols-4"
         style={{ borderColor: 'var(--sheet-line)', background: 'var(--sheet-tint)' }}
       >
         {p.metrics.map((m) => (

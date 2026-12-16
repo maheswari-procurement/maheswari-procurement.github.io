@@ -33,7 +33,7 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
             <MapPin className="size-4" aria-hidden="true" />
             {profile.location}
           </p>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted">{profile.shortSummary}</p>
+          <p className="mt-6 text-lg leading-relaxed text-muted sm:text-justify">{profile.shortSummary}</p>
         </Reveal>
 
         <Reveal delay={100} className="mt-8 flex flex-wrap gap-3">
